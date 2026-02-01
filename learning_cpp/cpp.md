@@ -1,1 +1,0 @@
-I decided to learn c++ from book C++ Crash Course by Josh Lospinso
