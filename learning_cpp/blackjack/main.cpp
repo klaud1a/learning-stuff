@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 #include <string>
+#include <algorithm>
+#include <random>
 
 using namespace std;
 
@@ -13,7 +15,7 @@ class Card {
 	private:
 		string rank;  // "Ace", "2", "Jack", etc.
 		string suit;  // "Hearts", "Diamonds", etc.
-		int value;         // 1-11
+		int value;    // 1-11
 
 	public:
 		Card(string r, string s, int v) {
@@ -41,6 +43,11 @@ class Deck{
 					cards.push_back(Card(ranks[i], s, values[i]));
 				}
 			}
+
+			random_device rd;
+    		mt19937 gen(rd());
+
+			shuffle(cards.begin(), cards.end(), gen);
 		}
 		void print_it(){
 			for(Card c:cards){
